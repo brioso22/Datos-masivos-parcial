@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: r-log-static-processor
+  labels:
+    app: r-analyzer
+spec:
+  containers:
+  - name: r-analyzer
+    image: r-log-processor:static
+    imagePullPolicy: Never
+    # Mantiene el contenedor activo esperando comandos de forma estática
+    command: ["sh", "-c", "sleep infinity"]
+    volumeMounts:
+    - name: input-volume
+      mountPath: /data/input
+    - name: scripts-volume
+      mountPath: /app/scripts
+    - name: output-volume
+      mountPath: /data/output
+  restartPolicy: Never
+  volumes:
+  - name: scripts-volume
+    configMap:
+      name: r-scripts-cm
+  - name: input-volume
+    configMap:
+      name: r-input-log-cm
+  - name: output-volume
+    emptyDir: {}

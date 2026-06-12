@@ -1,0 +1,170 @@
+/* Variables del Tema Cyberpunk Azul */
+:root {
+    --bg-main: #0a0f1d;
+    --bg-box: #111827;
+    --bg-input: #060913;
+    --border-color: #1e3a8a;
+    --border-glow: #3b82f6;
+    --text-primary: #38bdf8;
+    --text-muted: #64748b;
+    --accent-glow: #60a5fa;
+    --status-warn: #fbbf24;
+}
+
+/* Base del Sistema */
+body { 
+    font-family: 'Cascadia Code', 'Fira Code', monospace; 
+    background-color: var(--bg-main); 
+    color: var(--text-primary); 
+    padding: 20px; 
+    margin: 0;
+}
+
+h1, h2, h3 { 
+    margin-top: 0;
+    font-weight: 600;
+}
+
+h1 { 
+    border-bottom: 2px solid var(--border-color); 
+    padding-bottom: 10px; 
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+h2 {
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 8px;
+    font-size: 1.2rem;
+    color: var(--accent-glow);
+}
+
+/* Layout Modular (Flexbox) */
+.grid { 
+    display: flex; 
+    gap: 30px; 
+    margin-top: 20px;
+}
+
+.box { 
+    flex: 1; 
+    border: 1px solid var(--border-color); 
+    border-radius: 4px;
+    padding: 20px; 
+    background-color: var(--bg-box); 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.3s ease;
+}
+
+.box:hover {
+    border-color: var(--border-glow);
+}
+
+/* Elementos de Control e Interfaz */
+button { 
+    background-color: var(--border-color); 
+    color: #ffffff; 
+    border: 1px solid var(--border-glow); 
+    border-radius: 3px;
+    padding: 10px 16px; 
+    cursor: pointer; 
+    font-family: monospace;
+    font-weight: bold; 
+    transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) { 
+    background-color: var(--border-glow);
+    box-shadow: 0 0 8px var(--border-glow);
+}
+
+button:disabled { 
+    background-color: #1f2937; 
+    color: var(--text-muted); 
+    border-color: #111827;
+    cursor: not-allowed;
+}
+
+select, input[type="text"], input[type="file"] { 
+    background-color: var(--bg-input); 
+    color: #ffffff; 
+    border: 1px solid var(--border-color); 
+    border-radius: 3px;
+    padding: 8px; 
+    width: 100%; 
+    box-sizing: border-box; 
+    font-family: monospace;
+}
+
+select:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--border-glow);
+    box-shadow: 0 0 5px var(--border-glow);
+}
+
+/* Listas y Salidas de Datos */
+pre { 
+    background-color: var(--bg-input); 
+    padding: 12px; 
+    border: 1px dashed var(--border-color); 
+    border-radius: 3px;
+    overflow-x: auto; 
+    max-height: 250px; 
+    color: #93c5fd;
+    font-size: 0.85rem;
+}
+
+ul {
+    padding-left: 20px;
+    color: #93c5fd;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+a {
+    color: var(--accent-glow);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+/* Estados Globales */
+.status { 
+    font-weight: bold; 
+    color: var(--status-warn); 
+}
+
+#health-bar {
+    font-size: 0.9rem;
+    color: #93c5fd;
+}
+
+
+/* Estados del motor dinámico */
+.status.online { color: #2ecc71; font-weight: bold; }
+.status.offline { color: #e74c3c; font-weight: bold; }
+
+/* Estados específicos del canal de red SSH */
+.status-ssh.online-ssh { color: #3498db; font-weight: bold; animation: pulse 2s infinite; }
+.status-ssh.offline-ssh { color: #95a5a6; font-style: italic; }
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.btn-success { background-color: #27ae60; color: white; border: none; padding: 10px; cursor: pointer; }
+.btn-success:disabled { background-color: #2c3e50; cursor: not-allowed; }
+.btn-danger { background-color: #c0392b; color: white; border: none; padding: 10px; cursor: pointer; }
+.btn-danger:disabled { background-color: #2c3e50; cursor: not-allowed; }

@@ -1,0 +1,21 @@
+192.168.1.15 - - [06/Jun/2026:08:15:23 +0000] "GET / HTTP/1.1" 200 612 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/137.0.0.0 Safari/537.36"
+
+192.168.1.15 - - [06/Jun/2026:08:15:24 +0000] "GET /assets/css/style.css HTTP/1.1" 200 4521 "https://www.ejemplo.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/137.0.0.0 Safari/537.36"
+
+192.168.1.15 - - [06/Jun/2026:08:15:24 +0000] "GET /assets/js/app.js HTTP/1.1" 200 12543 "https://www.ejemplo.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/137.0.0.0 Safari/537.36"
+
+192.168.1.15 - - [06/Jun/2026:08:15:25 +0000] "GET /images/logo.png HTTP/1.1" 200 8342 "https://www.ejemplo.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/137.0.0.0 Safari/537.36"
+
+203.0.113.45 - - [06/Jun/2026:08:17:41 +0000] "POST /login HTTP/1.1" 302 154 "https://www.ejemplo.com/login" "Mozilla/5.0 (X11; Linux x86_64) Firefox/139.0"
+
+203.0.113.45 - - [06/Jun/2026:08:17:42 +0000] "GET /dashboard HTTP/1.1" 200 18422 "https://www.ejemplo.com/login" "Mozilla/5.0 (X11; Linux x86_64) Firefox/139.0"
+
+198.51.100.27 - - [06/Jun/2026:08:20:11 +0000] "GET /api/products HTTP/1.1" 200 3521 "-" "curl/8.8.0"
+
+198.51.100.27 - - [06/Jun/2026:08:20:12 +0000] "GET /api/products/15 HTTP/1.1" 404 162 "-" "curl/8.8.0"
+
+66.249.66.1 - - [06/Jun/2026:08:25:33 +0000] "GET /sitemap.xml HTTP/1.1" 200 1432 "-" "Googlebot/2.1 (+http://www.google.com/bot.html)"
+
+45.83.12.90 - - [06/Jun/2026:08:31:58 +0000] "GET /admin HTTP/1.1" 403 571 "-" "Mozilla/5.0"
+
+45.83.12.90 - - [06/Jun/2026:08:31:59 +0000] "GET /wp-login.php HTTP/1.1" 404 162 "-" "Mozilla/5.0"

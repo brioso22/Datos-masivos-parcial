@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Analítica de Servidores y Redes</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>📊 Sistema de Auditoría Log y Respuesta de Red</h1>
+        <div class="infra-health">
+            <span class="health-item">
+                <strong>Infraestructura:</strong>
+                <span id="badge-minikube" class="badge bg-danger">Offline</span>
+            </span>
+            <span class="health-item">
+                <strong>Pod Estático:</strong>
+                <span id="badge-pod-static" class="badge bg-danger">Offline</span>
+            </span>
+            <span class="health-item">
+                <strong>Pod Dinámico:</strong>
+                <span id="badge-pod-dinamic" class="badge bg-danger">Offline</span>
+            </span>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="card static-section">
+            <h2>📦 Analítica Estática (Logs Históricos)</h2>
+            <hr>
+
+            <div class="control-group">
+                <h3>1. Cargar Nuevo Archivo de Log</h3>
+                <div class="flex-row">
+                    <input type="file" id="input-file-static" accept=".log">
+                    <button id="btn-upload-static" class="btn btn-primary">Subir Log</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>2. Procesar Datos en Clúster K8s</h3>
+                <div class="flex-row">
+                    <div class="select-wrapper">
+                        <label for="select-log-static">Seleccionar Log:</label>
+                        <select id="select-log-static"><option value="">Cargando...</option></select>
+                    </div>
+                    <div class="select-wrapper">
+                        <label for="select-script-static">Seleccionar Script R:</label>
+                        <select id="select-script-static"><option value="">Cargando...</option></select>
+                    </div>
+                    <button id="btn-run-static" class="btn btn-success">Ejecutar Análisis</button>
+                </div>
+
+                <div id="loader-static" class="status-message hidden">
+                    <div class="spinner"></div>
+                    <span>Levantando contenedor en Minikube y ejecutando algoritmo R... Por favor, espera.</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>3. Visualización y Reportes Históricos</h3>
+                <div class="flex-row">
+                    <div class="select-wrapper" style="flex-grow: 1;">
+                        <label for="select-json-estatico">Selecciona un JSON procesado:</label>
+                        <select id="select-json-estatico"><option value="">Cargando resultados...</option></select>
+                    </div>
+                    <button id="btn-graficar-estatico" class="btn btn-info">Visualizar Gráfica</button>
+                    <button id="btn-download-static" class="btn btn-secondary" disabled>📥 Descargar JSON</button>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="canvasChartEstatico"></canvas>
+            </div>
+        </section>
+
+        <section class="card dinamic-section">
+            <h2>🔥 Analítica Dinámica (Streaming Vivo)</h2>
+            <hr>
+
+            <div class="control-group">
+                <h3>Control de Motor de Red</h3>
+                <div class="flex-row">
+                    <button id="btn-start-dinamic" class="btn btn-primary">⚡ Conectar Red SSH e Iniciar</button>
+                    <button id="btn-stop-dinamic" class="btn btn-danger">🛑 Desconectar Red y Apagar</button>
+                    <button id="btn-download-dinamic" class="btn btn-secondary">📥 Descargar JSON Vivo</button>
+                </div>
+
+                <div id="loader-dinamic" class="status-message hidden">
+                    <div class="spinner-dinamic"></div>
+                    <span>Estableciendo canal SSH seguro con el servidor central...</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Inyectar Log Manual (Simulación de Red Local):</h3>
+                <div class="flex-row">
+                    <input type="text" id="input-line-dinamic" placeholder='10.21.173.145 - - [09/Jun/2026 21:40:00] "GET /api/health HTTP/1.1" 200 -' style="flex-grow: 1;">
+                    <button id="btn-inject-dinamic" class="btn btn-primary">Enviar Tráfico Local</button>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="canvasChartDinamico"></canvas>
+            </div>
+
+            <div class="control-group">
+                <h3>📋 JSON Emitido por R en Tiempo Real:</h3>
+                <pre id="json-live-display" class="terminal-view">[]</pre>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/main2.js"></script>
+
+</body>
+</html>
